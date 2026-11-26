@@ -13,6 +13,8 @@
     Each card takes ONE of: data-yt="YOUTUBE_ID", data-vimeo="VIMEO_ID",
     or data-ig="FULL_INSTAGRAM_URL" — whichever platform that video is on.
     Leave all three blank/empty for a "coming soon" placeholder card.
+    Each card also takes data-cat="CATEGORY NAME" — the filter buttons above the
+    grid are built automatically from these (a new name creates a new button).
   - Your services are listed as .service-card items inside <section id="services">
     — each is just a title + one line of description, easy to edit or add to.
   - Your photo is set via <img src="profile.jpg"> in the About section —
@@ -21,16 +23,16 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
   :root{
-    --bg:#f6f2ea;
-    --bg-alt:#ece5d6;
-    --fg:#17130f;
-    --fg-dim:#5e574d;
-    --accent:#a3201d;
-    --line:rgba(23,19,15,0.15);
+    --bg:#0a0a0a;
+    --bg-alt:#141112;
+    --fg:#f4efe9;
+    --fg-dim:#a69d96;
+    --accent:#e5333a;
+    --line:rgba(244,239,233,0.13);
     --max:1180px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -39,15 +41,15 @@
     background:var(--bg);
     color:var(--fg);
     font-family:'Inter',sans-serif;
-    font-weight:400;
+    font-weight:300;
     line-height:1.65;
     overflow-x:hidden;
   }
   h1,h2,h3,.display{
-    font-family:'Playfair Display',serif;
-    font-weight:700;
-    letter-spacing:-0.01em;
-    line-height:1.08;
+    font-family:'Bebas Neue',sans-serif;
+    font-weight:400;
+    letter-spacing:0.03em;
+    line-height:1.05;
   }
   a{color:inherit; text-decoration:none;}
   .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
@@ -67,13 +69,13 @@
     border-bottom:1px solid transparent;
   }
   header.scrolled{
-    background:rgba(246,242,234,0.92);
+    background:rgba(10,10,10,0.92);
     backdrop-filter:blur(10px);
     padding:14px 0;
     border-color:var(--line);
   }
   nav.wrap{display:flex; align-items:center; justify-content:space-between;}
-  .logo{font-family:'Playfair Display',serif; font-weight:800; font-size:22px; letter-spacing:0.04em;}
+  .logo{font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.08em;}
   .logo span{color:var(--accent);}
   .nav-links{display:flex; gap:36px; align-items:center;}
   .nav-links a{
@@ -82,10 +84,10 @@
   }
   .nav-links a:hover{color:var(--fg);}
   .nav-links a.cta{
-    color:var(--bg); background:var(--accent);
+    color:#fff; background:var(--accent);
     padding:9px 20px; border-radius:2px; font-weight:500;
   }
-  .nav-links a.cta:hover{opacity:0.88; color:var(--bg);}
+  .nav-links a.cta:hover{opacity:0.88; color:#fff;}
   .menu-btn{
     display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;
   }
@@ -99,25 +101,23 @@
     position:relative;
     padding:140px 32px 80px;
     background:
-      radial-gradient(circle at 20% 15%, rgba(163,32,29,0.08), transparent 45%),
-      radial-gradient(circle at 80% 85%, rgba(163,32,29,0.06), transparent 50%),
-      linear-gradient(180deg, #f6f2ea 0%, #ece5d6 100%);
+      radial-gradient(circle at 25% 20%, rgba(229,51,58,0.16), transparent 45%),
+      radial-gradient(circle at 80% 85%, rgba(229,51,58,0.09), transparent 50%),
+      linear-gradient(180deg, #0a0a0a 0%, #120d0e 100%);
     overflow:hidden;
   }
   .hero::before{
     content:"";
     position:absolute; inset:0;
-    background-image:repeating-linear-gradient(0deg, rgba(23,19,15,0.025) 0px, transparent 1px, transparent 4px);
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, transparent 1px, transparent 3px);
     pointer-events:none;
   }
   .hero .eyebrow{margin-bottom:18px;}
   .hero h1{
-    font-size:clamp(40px, 9vw, 112px);
-    font-weight:800;
-    text-transform:uppercase;
+    font-size:clamp(56px, 11vw, 140px);
     color:var(--fg);
   }
-  .hero h1 em{font-style:italic; text-transform:none; color:var(--accent);}
+  .hero h1 em{font-style:normal; color:var(--accent);}
   .hero p.tagline{
     max-width:560px; margin:22px auto 34px;
     color:var(--fg-dim); font-size:16px; font-weight:300;
@@ -128,10 +128,9 @@
     font-size:13px; text-transform:uppercase; letter-spacing:0.12em;
     transition:all .25s ease; border-radius:2px;
   }
-  .btn.solid{background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:500;}
+  .btn.solid{background:var(--accent); color:#fff; border-color:var(--accent); font-weight:500;}
   .btn.solid:hover{background:transparent; color:var(--accent);}
-  .btn.ghost{border-color:rgba(23,19,15,0.35);}
-  .btn.ghost:hover{border-color:var(--fg); background:rgba(23,19,15,0.05);}
+  .btn.ghost:hover{border-color:var(--fg); background:rgba(255,255,255,0.05);}
   .scroll-cue{
     position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
     font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:var(--fg-dim);
@@ -165,7 +164,7 @@
   .about-copy p{color:var(--fg-dim); margin-bottom:18px; font-size:16px; max-width:620px;}
   .about-copy p strong{color:var(--fg); font-weight:500;}
   .stat-row{display:flex; gap:48px; margin-top:36px; flex-wrap:wrap;}
-  .stat b{display:block; font-family:'Playfair Display',serif; font-size:40px; color:var(--accent);}
+  .stat b{display:block; font-family:'Bebas Neue',sans-serif; font-size:40px; color:var(--accent);}
   .stat span{font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--fg-dim);}
 
   /* REEL */
@@ -177,6 +176,16 @@
   .reel-embed iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
 
   /* WORK */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; margin:-24px 0 36px;}
+  .filter-btn{
+    font:inherit; font-size:12px; text-transform:uppercase; letter-spacing:0.12em; font-weight:500;
+    background:transparent; color:var(--fg-dim); border:1px solid var(--line);
+    padding:10px 18px; border-radius:2px; cursor:pointer; transition:all .2s ease;
+  }
+  .filter-btn:hover{color:var(--fg); border-color:var(--fg-dim);}
+  .filter-btn[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .filter-btn .count{opacity:.65; margin-left:6px;}
+  .work-card[hidden]{display:none;}
   .work-grid{
     display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:28px;
   }
@@ -219,7 +228,7 @@
   }
   .service-card:hover{background:var(--bg-alt);}
   .service-card .num{
-    font-family:'Playfair Display',serif; font-size:15px; color:var(--accent);
+    font-family:'Bebas Neue',sans-serif; font-size:15px; color:var(--accent);
     letter-spacing:0.1em; display:block; margin-bottom:22px;
   }
   .service-card h3{
@@ -329,25 +338,27 @@
       <p class="eyebrow">Portfolio</p>
       <h2>Body of Work</h2>
     </div>
+    <div class="filters" id="workFilters" role="group" aria-label="Filter work by category"></div>
     <div class="work-grid" id="workGrid">
       <!-- Each card can use ONE of: data-yt (YouTube video ID), data-vimeo (Vimeo video ID),
-           or data-ig (full Instagram post/reel URL). Leave all three blank for a placeholder card. -->
-      <a class="work-card" data-yt="tuPEx-y2Hls" data-title="Chocolate Hour Music Video" data-role="Producer | Director | Editor"></a>
-      <a class="work-card" data-yt="EJkgel-TavQ" data-title="Trillion Dollar Dream Music Video" data-role="Director | Producer | Editor"></a>
-      <a class="work-card" data-yt="EUhVcSQnAKY" data-title="Aremu Music Video" data-role="Director | Producer | Editor"></a>
-      <a class="work-card" data-vimeo="1052403665" data-title="A Love Letter Through Time" data-role="Writer | Director | Editor"></a>
-      <a class="work-card" data-yt="afqLbIRfby8" data-title="Pink Pineapple Music Video" data-role="Director | Producer | Editor"></a>
-      <a class="work-card" data-vimeo="1176536037" data-title="Beard Gang & The Queens" data-role="Director"></a>
-      <a class="work-card" data-yt="p99eBPROOdQ" data-title="Ojude Oba Documentary" data-role="Director | Writer | Editor"></a>
-      <a class="work-card" data-vimeo="910760506" data-title="Cardify's Corporate Documentary" data-role="Director | Writer"></a>
-      <a class="work-card" data-yt="0LjI-aOstXk" data-title="Evil People Music Video" data-role="Director | Producer | Editor"></a>
-      <a class="work-card" data-vimeo="1027584478" data-title="Amala Festival — Celebrate Amala, Celebrate Culture" data-role="Producer | Director | Editor"></a>
-      <a class="work-card" data-yt="1-XwumxJIYw" data-title="Juno Personal" data-role="Director"></a>
-      <a class="work-card" data-yt="7ybn1FR5sZo" data-title="Shank, Guess The Criminal" data-role="Director"></a>
-      <a class="work-card" data-yt="sF9dP4uw1gA" data-title="Drunk Confessions" data-role="Director"></a>
-      <a class="work-card" data-vimeo="1224639754" data-title="Too Much To Handle" data-role="Director"></a>
-      <a class="work-card" data-vimeo="1225648807" data-title="SOE Film Academy" data-role="Director | Producer"></a>
-      <a class="work-card" data-vimeo="1232562228" data-title="LFJ" data-role="Director | Editor"></a>
+           or data-ig (full Instagram post/reel URL). Leave all three blank for a placeholder card.
+           data-cat sets the filter category. -->
+      <a class="work-card" data-yt="tuPEx-y2Hls" data-cat="Music Videos" data-title="Chocolate Hour Music Video" data-role="Producer | Director | Editor"></a>
+      <a class="work-card" data-yt="EJkgel-TavQ" data-cat="Music Videos" data-title="Trillion Dollar Dream Music Video" data-role="Director | Producer | Editor"></a>
+      <a class="work-card" data-yt="EUhVcSQnAKY" data-cat="Music Videos" data-title="Aremu Music Video" data-role="Director | Producer | Editor"></a>
+      <a class="work-card" data-vimeo="1052403665" data-cat="Films & Series" data-title="A Love Letter Through Time" data-role="Writer | Director | Editor"></a>
+      <a class="work-card" data-yt="afqLbIRfby8" data-cat="Music Videos" data-title="Pink Pineapple Music Video" data-role="Director | Producer | Editor"></a>
+      <a class="work-card" data-vimeo="1176536037" data-cat="Events" data-title="Beard Gang & The Queens" data-role="Director"></a>
+      <a class="work-card" data-yt="p99eBPROOdQ" data-cat="Documentaries" data-title="Ojude Oba Documentary" data-role="Director | Writer | Editor"></a>
+      <a class="work-card" data-vimeo="910760506" data-cat="Commercials & Corporate" data-title="Cardify's Corporate Documentary" data-role="Director | Writer"></a>
+      <a class="work-card" data-yt="0LjI-aOstXk" data-cat="Music Videos" data-title="Evil People Music Video" data-role="Director | Producer | Editor"></a>
+      <a class="work-card" data-vimeo="1027584478" data-cat="Events" data-title="Amala Festival — Celebrate Amala, Celebrate Culture" data-role="Producer | Director | Editor"></a>
+      <a class="work-card" data-yt="1-XwumxJIYw" data-cat="Music Videos" data-title="Juno Personal" data-role="Director"></a>
+      <a class="work-card" data-yt="7ybn1FR5sZo" data-cat="Social Media Content" data-title="Shank, Guess The Criminal" data-role="Director"></a>
+      <a class="work-card" data-yt="sF9dP4uw1gA" data-cat="Social Media Content" data-title="Drunk Confessions" data-role="Director"></a>
+      <a class="work-card" data-vimeo="1224639754" data-cat="Social Media Content" data-title="Too Much To Handle" data-role="Director"></a>
+      <a class="work-card" data-vimeo="1225648807" data-cat="Commercials & Corporate" data-title="SOE Film Academy" data-role="Director | Producer"></a>
+      <a class="work-card" data-vimeo="1232562228" data-cat="Events" data-title="LFJ" data-role="Director | Editor"></a>
     </div>
   </div>
 </section>
@@ -496,6 +507,28 @@
         <div class="work-info"><h3>${title}</h3><p>${role}</p></div>`;
     }
   });
+
+  // Category filter buttons (built from data-cat on each card)
+  const cards = [...document.querySelectorAll('.work-card')];
+  const order = ['Music Videos','Films & Series','Documentaries','Commercials & Corporate','Events','Social Media Content'];
+  const present = [...new Set(cards.map(c => c.dataset.cat).filter(Boolean))];
+  const cats = [...order.filter(c => present.includes(c)), ...present.filter(c => !order.includes(c))];
+  const filterBar = document.getElementById('workFilters');
+  function applyFilter(cat) {
+    cards.forEach(c => { c.hidden = cat !== 'All' && c.dataset.cat !== cat; });
+    filterBar.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+  }
+  ['All', ...cats].forEach(cat => {
+    const n = cat === 'All' ? cards.length : cards.filter(c => c.dataset.cat === cat).length;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'filter-btn';
+    b.dataset.cat = cat;
+    b.innerHTML = `${cat}<span class="count">${n}</span>`;
+    b.addEventListener('click', () => applyFilter(cat));
+    filterBar.appendChild(b);
+  });
+  applyFilter('All');
 </script>
 
 </body>
